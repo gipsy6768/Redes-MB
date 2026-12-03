@@ -1,0 +1,494 @@
+
+/* =================================
+   CONFIGURACION GENERAL
+================================= */
+
+:root {
+
+    /* FONDO */
+    --color-fondo: #080808;
+
+    /* COLOR DEL CONTENEDOR */
+    --color-borde: #c23512;
+
+    /* COLORES DE REDES */
+    --color-tiktok: #25F4EE;
+    --color-facebook: #1877F2;
+    --color-instagram: #E1306C;
+    --color-whatsapp: #25D366;
+
+    /* COLOR DE TEXTOS */
+    --color-texto: #FFFFFF;
+
+    /* IMAGEN DE FONDO OPCIONAL */
+    --fondo-imagen: url("../img/fondo.jpg");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-color: var(--color-fondo);
+    background-image: var(--fondo-imagen);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    color: var(--color-texto);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+}
+
+/* =================================
+   CONTENEDOR PRINCIPAL
+================================= */
+
+.contenedor {
+
+    width: 100%;
+    max-width: 430px;
+
+    min-height: min(760px, calc(100svh - 20px));
+
+    border: 1px solid var(--color-borde);
+    border-radius: 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    background: rgba(17, 17, 14, 0.767);
+
+    overflow: hidden;
+}
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+.header {
+
+    height: 105px;
+    min-height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 25px;
+
+    position: relative;
+}
+
+.marca {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca img {
+
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+}
+
+.marca span {
+
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* MENU HAMBURGUESA */
+
+.menu-btn {
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    background: transparent;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    cursor: pointer;
+}
+
+.menu-btn span {
+
+    width: 35px;
+    height: 3px;
+
+    background: white;
+    border-radius: 5px;
+
+    transition: 0.3s;
+}
+
+.menu-btn.activo span:first-child {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.menu-btn.activo span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.activo span:last-child {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* MENU DESPLEGABLE */
+
+.menu {
+
+    display: none;
+
+    position: absolute;
+    top: 85px;
+    right: 20px;
+
+    background: #171717;
+
+    border: 1px solid #444;
+    border-radius: 12px;
+
+    padding: 12px;
+
+    z-index: 10;
+}
+
+.menu.visible {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu a {
+
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* =================================
+   CONTENIDO PRINCIPAL
+================================= */
+
+.contenido {
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 25px 25px;
+}
+
+.contenido h1 {
+
+    font-size: clamp(17px, 5vw, 22px);
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+/* =================================
+   REDES SOCIALES
+================================= */
+
+.redes {
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.red {
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.nombre-red {
+
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.boton-red {
+
+    width: 75%;
+    min-height: 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1.5px solid;
+    border-radius: 12px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    transition: 0.25s;
+}
+
+.boton-red:hover {
+
+    transform: scale(1.04);
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* COLORES INDIVIDUALES */
+
+.tiktok {
+    border-color: var(--color-tiktok);
+    box-shadow: 0 0 8px rgba(37, 244, 238, 0.12);
+}
+
+.facebook {
+    border-color: var(--color-facebook);
+    box-shadow: 0 0 8px rgba(24, 119, 242, 0.12);
+}
+
+.instagram {
+    border-color: var(--color-instagram);
+    box-shadow: 0 0 8px rgba(225, 48, 108, 0.12);
+}
+
+.whatsapp {
+    border-color: var(--color-whatsapp);
+    box-shadow: 0 0 8px rgba(37, 211, 102, 0.12);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+
+    min-height: 120px;
+
+    border-top: 1px solid var(--color-borde);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    padding: 15px;
+
+    gap: 8px;
+}
+
+.texto-web {
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.flecha {
+
+    font-size: 27px;
+}
+
+.boton-cotizar {
+
+    min-width: 115px;
+    min-height: 80px;
+
+    border: 1.5px solid white;
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    background: rgb(223, 42, 26);
+
+    transition: 0.3s;
+}
+
+.boton-cotizar:hover {
+
+    background: white;
+    color: black;
+}
+
+/* =================================
+   RESPONSIVE - CELULARES PEQUEÑOS
+================================= */
+
+@media (max-width: 360px) {
+
+    .header {
+        padding: 12px 15px;
+        height: 85px;
+        min-height: 85px;
+    }
+
+    .marca img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .marca span {
+        font-size: 16px;
+    }
+
+    .contenido {
+        padding: 10px 15px 15px;
+    }
+
+    .contenido h1 {
+        margin-bottom: 22px;
+    }
+
+    .redes {
+        gap: 14px;
+    }
+
+    .boton-red {
+        width: 85%;
+        min-height: 42px;
+        font-size: 11px;
+    }
+
+    .nombre-red {
+        font-size: 15px;
+    }
+
+    .footer {
+        min-height: 100px;
+        padding: 10px;
+    }
+
+    .texto-web {
+        font-size: 12px;
+    }
+
+    .boton-cotizar {
+        min-width: 100px;
+        min-height: 65px;
+        font-size: 12px;
+    }
+}
+
+/* =================================
+   PANTALLAS DE POCA ALTURA
+================================= */
+
+@media (max-height: 650px) {
+
+    body {
+        align-items: flex-start;
+    }
+
+    .contenedor {
+        min-height: 630px;
+    }
+
+    .contenido {
+        padding-top: 10px;
+        padding-bottom: 15px;
+    }
+
+    .contenido h1 {
+        margin-bottom: 18px;
+    }
+
+    .redes {
+        gap: 12px;
+    }
+
+    .red {
+        gap: 6px;
+    }
+
+    .boton-red {
+        min-height: 38px;
+    }
+
+    .footer {
+        min-height: 95px;
+    }
+}
+.boton-red {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.boton-red img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    position: absolute;
+    left: 15px;
+}
+
+.boton-red span {
+    text-align: center;
+}
