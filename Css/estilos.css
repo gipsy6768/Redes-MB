@@ -18,8 +18,23 @@
     --color-texto: #FFFFFF;
 
     /* IMAGEN DE FONDO OPCIONAL */
-    --fondo-imagen: url("../img/fondo.jpg");
+    --fondo-imagen: url("../IMG/fondo.jpg");
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 * {
     margin: 0;
